@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<!-- Run For Ăn v1.75 · bản chạy trên GitHub Pages. Dữ liệu vẫn nằm trong Google Sheet (gọi qua API_URL bên dưới). -->
+<!-- Run For Ăn v1.76 · bản chạy trên GitHub Pages. Dữ liệu vẫn nằm trong Google Sheet (gọi qua API_URL bên dưới). -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Bảng xếp hạng chạy bộ của nhóm Run For Ăn">
 <meta name="theme-color" content="#120A2E">
@@ -366,7 +366,7 @@ h3.sec{font-size:15px;margin:4px 0 8px}
 :root[data-skin="nguyenban"],:root[data-skin^="kinh"]{--bd-ink:#FFD9A6;--bd-ink2:#FFC7DC}
 
 #gbg,#sea,.nav-blob{display:none} /* v1.70: lớp nền kính và lớp tuyết/hoa mai không còn dùng */
-#scroller{contain:layout}
+/* v1.76: bỏ #scroller{contain:layout} — nó biến khung cuộn thành gốc của lớp position:fixed, dải thanh trạng thái #sbar (nằm trong khung cuộn) bị tụt xuống thêm 1 lần chiều cao tai thỏ và che đầu trang khi mở từ màn hình chính iPhone */
 
 /* ═════ v1.64 · Quy đổi đồ ăn · Vượt mặt · Giao diện theo mùa ═════ */
 .nc{position:fixed;z-index:45;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100vw - 24px),520px);box-sizing:border-box;border-radius:18px;color:#E9EFEC;font-family:var(--f-body);box-shadow:0 14px 34px rgba(0,0,0,.45);animation:ncIn .35s cubic-bezier(.2,.9,.3,1.2)}
@@ -460,7 +460,7 @@ var RFA_IMG={rm:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEMAAABOCAMAAABMi
 
 <script>
 /* ───────── Tiện ích ───────── */
-var APP_VERSION='1.75';
+var APP_VERSION='1.76';
 /* Khi app được nhúng trong trang Run For Ăn (GitHub): báo màu nền để tô vùng tai thỏ / thanh vuốt cho khớp */
 function notifyShell(ready){try{if(window.top===window){var m=document.querySelector('meta[name=theme-color]'),cs0=getComputedStyle(document.documentElement);if(m)m.content=(cs0.getPropertyValue('--g0')||cs0.getPropertyValue('--bg')).trim()||m.content;return}var cs=getComputedStyle(document.documentElement);window.top.postMessage({rfa:1,ready:!!ready,bg:cs.getPropertyValue('--bg').trim(),nav:cs.getPropertyValue('--card').trim()},'*')}catch(e){}}
 var QD_MAC_DINH=['Pace tối thiểu 3:00 – 12:00 phút/km','Chạy bộ, giữ tốc độ ổn định'];  // chỉ dùng cho bản xem thử; bản thật sửa trong Cài đặt → ✏️ Đợt
@@ -1833,6 +1833,7 @@ html[data-nv] body{background-attachment:fixed!important}
 html[data-nv] #main{position:relative;z-index:1;padding-bottom:110px}
 html[data-nv] .wrap{background:transparent!important}
 html[data-nv] .top{background:transparent!important}
+html[data-nv] #sbar{background:var(--bg)} /* v1.76: dải sau giờ/pin khi mở như app, cùng màu nền giao diện */
 /* trang chủ mới: ẩn thanh trên, dòng đồng bộ, chọn đợt, nút nổi — chỉ còn nút ⚙️ như ảnh mẫu */
 html[data-nv][data-nvtab=hang]:not([data-nvall]) :is(.top,#sync,#demo,.dotsel,.fab){display:none!important}
 html[data-nv] .chip,html[data-nv] .icon-btn{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.25)!important;color:#fff!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
